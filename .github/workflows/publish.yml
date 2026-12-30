@@ -1,0 +1,40 @@
+name: Publish wireframes
+
+# Copies the screen sketches to the gh-pages branch, which GitHub publishes as a website.
+# Only the wireframes and their font are copied. Nothing else from this repository is published.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Copy the wireframes to the publishing branch
+        run: |
+          mkdir -p published
+          cp -r docs/. published/
+          ls -R published
+
+      - name: Publish
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./published
+          publish_branch: gh-pages
+          force_orphan: false
