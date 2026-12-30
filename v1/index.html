@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniChart wireframes</title>
+<style>
+  :root {
+    --navy: #1A2D3B;
+    --sky: #3C6E91;
+    --gray: #C6CACC;
+    --white: #F6F6F4;
+    --helix: #2F89A3;
+    --green: #28A745;
+    --amber: #FFC107;
+    --red: #DC3545;
+    --slate: #6C757D;
+    --text: #212529;
+    --border: #DEE2E6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: #fff; font-size: 15px; line-height: 1.4; }
+  h1, h2, h3, h4 { margin: 0; font-weight: 600; }
+  p { margin: 0; }
+  ul { margin: 0; padding-left: 20px; }
+
+  .top { background: var(--navy); color: #fff; padding: 10px 20px; display: flex; align-items: center; gap: 18px; }
+  .brand { font-weight: 700; letter-spacing: .2px; white-space: nowrap; }
+  .brand span { color: #bccbd5; font-weight: 400; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs button { background: transparent; border: 0; color: #dbe5ed; font: inherit; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+  .tabs button:hover { background: #ffffff14; }
+  .tabs button[aria-selected="true"] { background: var(--sky); color: #fff; }
+  .note { background: #fff8e6; color: #705714; border: 1px solid var(--amber); border-radius: 6px; padding: 8px 12px; margin: 14px 20px 0; max-width: 1100px; }
+
+  .view { display: none; padding: 18px 20px 40px; max-width: 1240px; }
+  .view.active { display: block; }
+  .crumb { color: var(--slate); font-size: 13px; margin-bottom: 6px; }
+  .title { font-size: 22px; }
+  .purpose { color: var(--slate); margin: 4px 0 14px; max-width: 760px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+  .btn.primary { background: var(--sky); border-color: var(--sky); color: #fff; }
+  .btn.danger { color: var(--red); border-color: var(--red); background: #fff; }
+  .btn.ghost { border-color: transparent; color: var(--sky); }
+  .btn:focus-visible, .tabs button:focus-visible { outline: 3px solid var(--helix); outline-offset: 2px; }
+
+  .grid { display: grid; gap: 14px; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-side { grid-template-columns: 260px 1fr; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .card h3 { font-size: 16px; margin-bottom: 10px; }
+  .card.flush { padding: 0; overflow: hidden; }
+  .metric { font-size: 26px; font-weight: 600; }
+  .metric.red { color: var(--red); }
+  .metric.amber { color: #a07d00; }
+  .label { color: var(--slate); font-size: 13px; }
+  .stack { display: flex; flex-direction: column; gap: 6px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .spread { justify-content: space-between; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 13px; color: var(--slate); font-weight: 600; background: var(--white); }
+  tr:last-child td { border-bottom: 0; }
+
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .pill.ok { background: #e3f5e8; color: #1d6f34; }
+  .pill.warn { background: #fff3cd; color: #705714; }
+  .pill.bad { background: #fbe3e5; color: #a0202c; }
+  .pill.neutral { background: var(--white); color: var(--slate); border: 1px solid var(--border); }
+  .due { color: var(--red); font-weight: 600; }
+  .soon { color: #a07d00; font-weight: 600; }
+  .muted { color: var(--slate); }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 13.5px; font-weight: 600; }
+  .input { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; min-height: 40px; background: var(--white); }
+  .req::after { content: " *"; color: var(--red); }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 10px; padding: 7px 0; }
+  .steps li::before { content: counter(s); flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--white); border: 1px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .steps li.done::before { background: #e3f5e8; border-color: #9fd4ae; content: "✓"; color: #1d6f34; }
+  .steps li.now::before { background: var(--sky); border-color: var(--sky); color: #fff; }
+
+  .cal { display: grid; grid-template-columns: 72px repeat(5, 1fr); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .cal > div { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-height: 54px; padding: 4px 6px; font-size: 13px; }
+  .cal > div:nth-child(6n) { border-right: 0; }
+  .cal .h { background: var(--navy); color: #fff; font-weight: 600; min-height: 0; padding: 8px 6px; }
+  .cal .t { color: var(--slate); font-weight: 600; text-align: right; background: var(--white); }
+  .appt { border-radius: 5px; padding: 3px 6px; margin: 2px 0; font-size: 12.5px; line-height: 1.25; border: 1px solid #c9d4dc; }
+  .appt.group { background: #e6f0f6; }
+  .appt.ind { background: #eef8f0; }
+  .appt.lab { background: #fdf0f1; }
+  .appt.iop { background: var(--white); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--slate); margin-top: 8px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+
+  .signature { border: 2px solid var(--sky); border-radius: 8px; padding: 12px; background: var(--white); display: grid; gap: 10px; }
+  .pad { background: #fff; border: 1px dashed var(--gray); border-radius: 6px; height: 110px; display: grid; place-items: center; color: var(--slate); }
+
+  .doc { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #fff; }
+  .doc + .doc { margin-top: 8px; }
+  .doc .meta { font-size: 13px; color: var(--slate); }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { position: relative; padding: 0 0 14px 22px; border-left: 2px solid var(--border); margin-left: 6px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--sky); }
+  .timeline li.pending::before { border-color: var(--gray); }
+  .timeline li.overdue::before { border-color: var(--red); background: var(--red); }
+
+  .toc { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 6px; }
+  .placeholder { background: var(--white); border: 1px dashed var(--gray); border-radius: 6px; color: var(--slate); padding: 8px 10px; font-size: 13.5px; }
+  @media (max-width: 860px) { .cols-2, .cols-3, .cols-side { grid-template-columns: 1fr; } }
+  @media print { .top { position: static; } .view { display: block !important; page-break-before: always; } .view:first-of-type { page-break-before: avoid; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">OmniChart <span>wireframes</span></div>
+  <nav class="tabs" role="tablist" aria-label="Screens">
+    <button role="tab" aria-selected="true" data-view="home">Daily view</button>
+    <button role="tab" aria-selected="false" data-view="schedule">Schedule</button>
+    <button role="tab" aria-selected="false" data-view="patient">Patient chart</button>
+    <button role="tab" aria-selected="false" data-view="note">Write a note</button>
+    <button role="tab" aria-selected="false" data-view="plan">Service plan</button>
+    <button role="tab" aria-selected="false" data-view="lab">Order a lab test</button>
+    <button role="tab" aria-selected="false" data-view="portal">Patient sign-in</button>
+  </nav>
+</header>
+
+<div class="note"><strong>Design sketch.</strong> Screen layouts only, with invented patient names and dates. Nothing here is connected to a database. Numbers in the screens are the Colorado rules the product would apply by default.</div>
+
+<!-- ===================== DAILY VIEW ===================== -->
+<section class="view active" id="view-home">
+  <p class="crumb">Front Range Recovery · IOP and PHP · Tuesday, 12 May 2026</p>
+  <h1 class="title">Good morning, Jordan</h1>
+  <p class="purpose">Today's sessions, and the documentation that still needs finishing.</p>
+
+  <div class="grid cols-3">
+    <div class="card"><div class="label">Notes waiting to be signed</div><div class="metric red">4</div><p class="label">Oldest from yesterday's afternoon group</p></div>
+    <div class="card"><div class="label">Intern notes awaiting your co-signature</div><div class="metric amber">2</div><p class="label">Both from the 9:00 group</p></div>
+    <div class="card"><div class="label">Your sessions today</div><div class="metric">6</div><p class="label">3 groups · 2 individual · 1 intake</p></div>
+  </div>
+
+  <div class="grid cols-side" style="margin-top:14px">
+    <div class="card">
+      <h3>Today</h3>
+      <ul class="timeline">
+        <li><strong>9:00</strong> Group · Relapse prevention<br><span class="muted">Room A · 10 attending</span></li>
+        <li><strong>10:30</strong> Group · Coping skills<br><span class="muted">Room A · 8 attending</span></li>
+        <li><strong>12:30</strong> Individual · Rivera, Marta</li>
+        <li><strong>13:30</strong> Intake assessment · Okafor, Daniel</li>
+        <li class="pending"><strong>15:00</strong> Group · Family systems<br><span class="muted">Room B · 7 scheduled</span></li>
+      </ul>
+    </div>
+    <div class="card flush">
+      <table>
+        <thead><tr><th>Session</th><th>Note</th><th>Signed</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Mon 4:00 PM · Afternoon process group</td><td><span class="pill bad">Not started</span></td><td>—</td><td><button class="btn">Write</button></td></tr>
+          <tr><td>Mon 2:00 PM · Individual · Chen, Wei</td><td><span class="pill bad">Not started</span></td><td>—</td><td><button class="btn">Write</button></td></tr>
+          <tr><td>Mon 11:00 AM · Individual · Alvarez, Sofia</td><td><span class="pill warn">Draft</span></td><td>—</td><td><button class="btn">Finish</button></td></tr>
+          <tr><td>Today 9:00 AM · Group · Relapse prevention</td><td><span class="pill warn">Draft</span></td><td>—</td><td><button class="btn">Finish</button></td></tr>
+          <tr><td>Today 10:30 AM · Group · Coping skills</td><td><span class="pill ok">Signed</span></td><td>10:58 AM</td><td><span class="muted">Locked</span></td></tr>
+          <tr><td>Today 9:00 AM · Relapse prevention <span class="label">(intern)</span></td><td><span class="pill warn">Needs co-signature</span></td><td>—</td><td><button class="btn">Review</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCHEDULE ===================== -->
+<section class="view" id="view-schedule">
+  <p class="crumb">Front Range Recovery · Scheduling</p>
+  <h1 class="title">Week of 11 May 2026</h1>
+  <p class="purpose">Sessions across all providers. Each patient's attendance is counted toward the weekly hours the program requires.</p>
+  <div class="actions" style="margin-bottom:12px">
+    <button class="btn primary">New appointment</button>
+    <button class="btn">New group session</button>
+    <button class="btn">New recurring series</button>
+    <span class="placeholder">Filter: provider · type · room</span>
+  </div>
+
+  <div class="card flush">
+    <div class="cal">
+      <div class="h"></div><div class="h">Mon 11</div><div class="h">Tue 12</div><div class="h">Wed 13</div><div class="h">Thu 14</div><div class="h">Fri 15</div>
+      <div class="t">8:00</div><div></div><div></div><div></div><div></div><div></div>
+      <div class="t">9:00</div>
+      <div><div class="appt group">IOP group · Relapse prevention</div></div>
+      <div><div class="appt group">IOP group · Relapse prevention</div></div>
+      <div><div class="appt group">IOP group · Relapse prevention</div></div>
+      <div><div class="appt group">IOP group · Relapse prevention</div></div>
+      <div><div class="appt group">IOP group · Relapse prevention</div></div>
+      <div class="t">10:30</div>
+      <div><div class="appt group">IOP group · Coping skills</div></div>
+      <div><div class="appt group">IOP group · Coping skills</div></div>
+      <div><div class="appt group">IOP group · Coping skills</div></div>
+      <div><div class="appt group">IOP group · Coping skills</div></div>
+      <div><div class="appt group">IOP group · Coping skills</div></div>
+      <div class="t">11:30</div>
+      <div><div class="appt iop">PHP · Skills group</div></div><div><div class="appt iop">PHP · Skills group</div></div><div><div class="appt iop">PHP · Skills group</div></div><div><div class="appt iop">PHP · Skills group</div></div><div><div class="appt iop">PHP · Skills group</div></div>
+      <div class="t">1:00</div>
+      <div><div class="appt ind">Individual · Lee</div></div><div><div class="appt ind">Individual · Rivera</div></div><div><div class="appt ind">Individual · Lee</div></div><div><div class="appt ind">Individual · Patel</div></div><div><div class="appt ind">Individual · Lee</div></div>
+      <div class="t">2:00</div>
+      <div><div class="appt lab">Drug test · random pool</div></div><div><div class="appt lab">Drug test · random pool</div></div><div><div class="appt lab">Drug test · random pool</div></div><div><div class="appt lab">Drug test · random pool</div></div><div><div class="appt lab">Drug test · random pool</div></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#3C6E91"></i>IOP group</span>
+    <span><i style="background:#2F89A3"></i>PHP group</span>
+    <span><i style="background:#28A745"></i>Individual</span>
+    <span><i style="background:#DC3545"></i>Drug test</span>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:14px">
+    <div class="card">
+      <h3>Attendance against required hours</h3>
+      <p class="label" style="margin-bottom:8px">IOP needs 9 to 19 contact hours a week for adults. PHP needs at least 20.</p>
+      <table>
+        <thead><tr><th>Patient</th><th>Program</th><th>Hours this week</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Chen, Wei</td><td>IOP</td><td>9 of 9</td><td><span class="pill ok">Met</span></td></tr>
+          <tr><td>Alvarez, Sofia</td><td>IOP</td><td>6 of 9</td><td><span class="pill warn">2 sessions left</span></td></tr>
+          <tr><td>Okafor, Daniel</td><td>PHP</td><td>20 of 20</td><td><span class="pill ok">Met</span></td></tr>
+          <tr><td>Nguyen, Linh</td><td>PHP</td><td>14 of 20</td><td><span class="pill warn">2 sessions left</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Sessions needing a group note</h3>
+      <p class="label" style="margin-bottom:8px">One write-up creates a separate note in each attendee's own chart.</p>
+      <ul>
+        <li>Tue 9:00 · Relapse prevention · 10 attended · <span class="pill warn">note not written</span></li>
+        <li>Mon 4:00 · Afternoon process group · 8 attended · <span class="pill bad">not started</span></li>
+        <li>Mon 10:30 · Coping skills · 9 attended · <span class="pill ok">note written</span></li>
+      </ul>
+      <p class="label" style="margin-top:10px">Group size limit: 12.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PATIENT CHART ===================== -->
+<section class="view" id="view-patient">
+  <p class="crumb">Patients · Chen, Wei</p>
+  <div class="row spread">
+    <div>
+      <h1 class="title">Chen, Wei</h1>
+      <p class="purpose">Age 34 · IOP · admitted 28 April 2026 · counselor: Jordan Ellis</p>
+    </div>
+    <div class="actions">
+      <button class="btn">New note</button>
+      <button class="btn">Order lab test</button>
+      <button class="btn primary">Open service plan</button>
+    </div>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="card"><div class="label">Service plan next review</div><div class="metric">28 Oct</div><p class="label">IOP reviews at least every 6 months</p></div>
+    <div class="card"><div class="label">Hours this week</div><div class="metric">9 of 9</div><p class="label">Attended all three groups</p></div>
+    <div class="card"><div class="label">Last drug test</div><div><span class="pill ok">Negative</span></div><p class="label">6 May 2026 · next draw in pool</p></div>
+  </div>
+
+  <div class="grid cols-side" style="margin-top:14px">
+    <div class="stack">
+      <div class="card"><h3>Required documents</h3>
+        <ul class="steps">
+          <li class="done">Screening and risk assessment</li>
+          <li class="done">Initial assessment <span class="pill ok">day 3</span></li>
+          <li class="done">Service plan <span class="pill ok">day 8</span></li>
+          <li class="now">Comprehensive assessment <span class="pill neutral">due 23 Jun</span></li>
+          <li>Plan review <span class="pill neutral">due 28 Oct</span></li>
+        </ul>
+        <p class="label" style="margin-top:8px">Initial assessment is due within 10 days of screening. The service plan is due within 14 days of the initial assessment. The comprehensive assessment is due within 60 days of the first service.</p>
+      </div>
+      <div class="card"><h3>Consents</h3>
+        <ul>
+          <li>Consent to treatment <span class="pill ok">signed 28 Apr</span></li>
+          <li>Financial agreement <span class="pill ok">signed 28 Apr</span></li>
+          <li>Privacy notice <span class="pill ok">signed 28 Apr</span></li>
+          <li>Part 2 consent <span class="pill ok">signed 28 Apr</span></li>
+          <li>Release of information: probation officer <span class="pill ok">signed 30 Apr</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card flush">
+        <h3 style="padding:12px 12px 0">Recent notes</h3>
+        <table>
+          <thead><tr><th>Date</th><th>Type</th><th>Goals addressed</th><th>Author</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Mon 11 May</td><td>Individual</td><td>Coping skills; sober support</td><td>J. Ellis, LAC</td><td><span class="pill ok">Signed</span></td></tr>
+            <tr><td>Tue 12 May</td><td>Group</td><td>Relapse prevention</td><td>J. Ellis, LAC</td><td><span class="pill ok">Signed</span></td></tr>
+            <tr><td>Fri 8 May</td><td>Group</td><td>Relapse prevention</td><td>A. Roy, counselor-in-training</td><td><span class="pill ok">Signed · co-signed</span></td></tr>
+            <tr><td>Wed 6 May</td><td>Individual</td><td>Family relationships</td><td>J. Ellis, LAC</td><td><span class="pill ok">Signed · amended</span></td></tr>
+            <tr><td>Mon 4 May</td><td>Group</td><td>Coping skills</td><td>A. Roy, counselor-in-training</td><td><span class="pill warn">Needs co-signature</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Amendment record · 6 May note</h3>
+        <p><strong>8 May, 2:14 PM · J. Ellis</strong></p>
+        <p class="label">Reason: session duration corrected from 30 to 50 minutes.</p>
+        <p class="label">The original text is kept and the amendment is attached to it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================== WRITE A NOTE ===================== -->
+<section class="view" id="view-note">
+  <p class="crumb">New note · Individual session · Chen, Wei</p>
+  <h1 class="title">Progress note</h1>
+  <p class="purpose">Colorado requires the note to be signed when it is written, with the author's name and credentials.</p>
+
+  <div class="grid cols-side">
+    <div class="card">
+      <h3>Session</h3>
+      <div class="stack">
+        <div class="field"><label class="req">Date and time</label><div class="input">Mon 11 May 2026, 2:00 PM · 50 minutes</div></div>
+        <div class="field"><label class="req">Service type</label><div class="input">Individual counseling</div></div>
+        <div class="field"><label>Modality</label><div class="input">In person</div></div>
+        <div class="field"><label class="req">Author</label><div class="input">Jordan Ellis · Licensed Addiction Counselor</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h3>Note</h3>
+        <div class="field"><label>Session activity</label><div class="input" style="min-height:84px">Reviewed the week's high-risk situations. Practiced a refusal script for two upcoming family events.</div></div>
+        <div class="field" style="margin-top:10px"><label class="req">Goals addressed</label><div class="input">Service plan goal 1 · coping skills</div></div>
+        <div class="field" style="margin-top:10px"><label>Patient response and progress</label><div class="input" style="min-height:84px">Engaged throughout. Reported using the breathing exercise twice.</div></div>
+        <div class="field" style="margin-top:10px"><label>Change in condition, and action taken</label><div class="input">No change noted this session.</div></div>
+      </div>
+      <div class="card">
+        <h3>Sign and lock</h3>
+        <div class="row spread">
+          <div><p><strong>Jordan Ellis, LAC</strong></p><p class="label">Signed 11 May 2026 at 2:58 PM</p><p class="label">Signed 8 minutes after the session ended</p></div>
+          <button class="btn primary">Sign and lock</button>
+        </div>
+        <p class="label" style="margin-top:10px">After signing, the note cannot be changed. A correction is made by adding an amendment, which records who made it, when, and why.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICE PLAN ===================== -->
+<section class="view" id="view-plan">
+  <p class="crumb">Chen, Wei · Service plan</p>
+  <div class="row spread">
+    <div>
+      <h1 class="title">Service plan</h1>
+      <p class="purpose">Created 6 May 2026, within 14 days of the initial assessment. Next review due by 28 October 2026.</p>
+    </div>
+    <div class="actions"><button class="btn">Add a goal</button><button class="btn primary">Start a review</button></div>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Goal 1 · Build coping skills for high-risk situations</h3>
+      <div class="field"><label>Objective</label><div class="input">Identify two personal triggers and a response to each, by 30 June.</div></div>
+      <div class="field" style="margin-top:10px"><label>Services</label><div class="input">Group counseling, 3 sessions a week · Individual counseling, weekly</div></div>
+      <div class="field" style="margin-top:10px"><label>Responsible staff</label><div class="input">Jordan Ellis, LAC</div></div>
+      <div class="field" style="margin-top:10px"><label>Progress at last review</label><div class="input">On track. Attended all scheduled groups.</div></div>
+    </div>
+    <div class="card">
+      <h3>Goal 2 · Build a sober support network</h3>
+      <div class="field"><label>Objective</label><div class="input">Attend one community support meeting a week and name one person to call, by 30 July.</div></div>
+      <div class="field" style="margin-top:10px"><label>Services</label><div class="input">Peer support, weekly</div></div>
+      <div class="field" style="margin-top:10px"><label>Responsible staff</label><div class="input">Ramon Diaz, peer specialist</div></div>
+      <div class="field" style="margin-top:10px"><label>Progress at last review</label><div class="input">Partly met. Has a sponsor.</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Signatures</h3>
+    <p class="label" style="margin-bottom:10px">Everyone who helped develop the plan signs, including the patient. At least one signatory must be a licensed or certified clinician.</p>
+    <div class="grid cols-3">
+      <div class="signature">
+        <div><strong>Wei Chen</strong><p class="label">Patient · signed on the tablet</p></div>
+        <div class="pad">Signature captured</div>
+        <p class="label">6 May 2026, 10:42 AM</p>
+      </div>
+      <div class="signature">
+        <div><strong>Jordan Ellis, LAC</strong><p class="label">Counselor</p></div>
+        <div class="pad">Signature captured</div>
+        <p class="label">6 May 2026, 10:41 AM</p>
+      </div>
+      <div class="signature">
+        <div><strong>Copy offered to patient</strong><p class="label">Colorado requires the plan be offered to the patient</p></div>
+        <span class="pill ok">Accepted · emailed 6 May</span>
+        <p class="label">If the patient does not sign, or a copy cannot be offered, the reason is recorded here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LAB ORDER ===================== -->
+<section class="view" id="view-lab">
+  <p class="crumb">Chen, Wei · New lab order</p>
+  <h1 class="title">Order a lab test</h1>
+  <p class="purpose">Orders are placed from the chart and sent through OmniTech. No laboratory is selected for you.</p>
+
+  <ol class="steps" style="margin-bottom:14px">
+    <li class="done">Patient and encounter</li>
+    <li class="now">Choose the test and the laboratory</li>
+    <li>Confirm and send</li>
+  </ol>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Order details</h3>
+      <div class="stack">
+        <div class="field"><label>Ordering clinician</label><div class="input">Jordan Ellis, LAC · orders under the supervising physician, A. Mehta, MD</div></div>
+        <div class="field"><label>Test</label><div class="input">Urine drug panel, 12 classes, with confirmation</div></div>
+        <div class="field"><label class="req">Diagnosis</label><div class="input">F13.20 · Opioid dependence, in remission</div></div>
+        <div class="field"><label>Current medications sent with the order</label><div class="input">Buprenorphine/naloxone</div></div>
+        <div class="field"><label>Collection</label><div class="input">At the clinic today</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card flush">
+        <h3 style="padding:12px 12px 0">Choose a laboratory</h3>
+        <p class="label" style="padding:0 12px 8px">These are the laboratories available to this clinic. None is chosen in advance.</p>
+        <table>
+          <thead><tr><th>Laboratory</th><th>Turnaround</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>OmniTech reference laboratory</td><td>24 hours</td><td><button class="btn">Choose</button></td></tr>
+            <tr><td>Regional hospital laboratory</td><td>48 hours</td><td><button class="btn">Choose</button></td></tr>
+            <tr><td>National reference laboratory</td><td>24 hours</td><td><button class="btn">Choose</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>After you send</h3>
+        <ul>
+          <li>OmniTech receives the order and sends it to the laboratory you chose.</li>
+          <li>The result returns to this chart, and a clinician must acknowledge it.</li>
+          <li>The order and who placed it are recorded in the chart's audit trail.</li>
+        </ul>
+        <div class="actions" style="margin-top:12px"><button class="btn primary">Review and send</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================== PATIENT SIGN-IN ===================== -->
+<section class="view" id="view-portal">
+  <p class="crumb">Patient sign-in · phone or tablet</p>
+  <h1 class="title">Wei Chen</h1>
+  <p class="purpose">What a patient sees after signing in, for example to sign a form at the front desk.</p>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Your care</h3>
+      <ul class="steps">
+        <li class="done">Next appointment: group, Tuesday 19 May, 9:00 AM</li>
+        <li class="done">Your service plan, current until the next review in October</li>
+        <li class="done">Request a copy of your records</li>
+        <li class="done">Make a payment</li>
+      </ul>
+      <p class="label" style="margin-top:10px">Records are provided within the shorter of the state and federal deadlines. If a deadline is missed without a written extension notice, the copy is free.</p>
+    </div>
+    <div class="card">
+      <h3>Who else can see this record</h3>
+      <p class="label" style="margin-bottom:10px">Access is decided for each service. A parent or another person does not get access just by being a parent.</p>
+      <table>
+        <thead><tr><th>Person</th><th>Access</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Wei Chen</td><td>Full record</td><td><span class="pill ok">Own record</span></td></tr>
+          <tr><td>Probation officer</td><td>Attendance and test status only</td><td><span class="pill neutral">Release signed 30 Apr</span></td></tr>
+          <tr><td>Referring clinic</td><td>None</td><td><span class="pill neutral">No release on file</span></td></tr>
+        </tbody>
+      </table>
+      <div class="field" style="margin-top:14px"><label class="req">Sign to confirm</label><div class="pad">Signature area</div></div>
+      <div class="actions" style="margin-top:12px"><button class="btn primary">Submit signature</button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+    var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+    function show(name) {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.view === name ? 'true' : 'false'); });
+      views.forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + name); });
+      window.scrollTo(0, 0);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t.dataset.view); });
+      t.addEventListener('keydown', function (e) {
+        var next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+        if (next === null) return;
+        var target = tabs[(next + tabs.length) % tabs.length];
+        target.focus(); show(target.dataset.view);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
