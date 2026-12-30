@@ -4,21 +4,13 @@ Early screen sketches for OmniChart, an electronic medical record for outpatient
 
 ## View the screens
 
-**Download and open (works today).**
-
-1. Download the repository: open the green **Code** button at the top of this page and choose **Download ZIP**.
-2. Unzip it.
-3. Open `docs/index.html` in any browser. Use the tabs across the top to switch screens.
-
-Keep the `fonts` folder next to `index.html`. If it is moved, the page still works but uses your computer's default font.
-
-**One-click website (being set up).**
-
-A link that opens the screens directly in a browser is being set up at:
+**Open them in your browser:**
 
 https://omnitechhealth.github.io/omnichart-wireframes/
 
-That link does not open yet. Use the download steps above until it does.
+Use the tabs across the top to switch screens. Nothing needs to be downloaded or installed.
+
+If the link ever stops working, you can download the sketches instead: open the green **Code** button at the top of this page, choose **Download ZIP**, unzip it, and open `docs/index.html`. Keep the `fonts` folder next to that file.
 
 ## What you are looking at
 
