@@ -2,7 +2,23 @@
 
 Early screen sketches for OmniChart, an electronic medical record for outpatient substance-use treatment.
 
-**View them here:** https://omnitechhealth.github.io/omnichart-wireframes/
+## View the screens
+
+**Download and open (works today).**
+
+1. Download the repository: open the green **Code** button at the top of this page and choose **Download ZIP**.
+2. Unzip it.
+3. Open `docs/index.html` in any browser. Use the tabs across the top to switch screens.
+
+Keep the `fonts` folder next to `index.html`. If it is moved, the page still works but uses your computer's default font.
+
+**One-click website (being set up).**
+
+A link that opens the screens directly in a browser is being set up at:
+
+https://omnitechhealth.github.io/omnichart-wireframes/
+
+That link does not open yet. Use the download steps above until it does.
 
 ## What you are looking at
 
@@ -18,13 +34,11 @@ Seven screen sketches of the main workflows a clinic would use every day:
 | Order a lab test | Ordering a test, with no laboratory chosen in advance |
 | Patient sign-in | What a patient sees, and who else can see their record |
 
-Use the tabs across the top to switch screens.
-
-An earlier, plainer version is kept for comparison: [first version](v1/).
+An earlier, plainer version is kept for comparison in the `docs/v1` folder. Open `docs/v1/index.html`.
 
 ## Important notes
 
-- **Everything shown is invented.** Patient names, dates, clinics, and staff are made up. No real patient information appears anywhere on this site.
+- **Everything shown is invented.** Patient names, dates, clinics, and staff are made up. No real patient information appears anywhere in these sketches.
 - **The screens are static sketches.** Buttons and links show where actions would be, but they do not perform anything.
 - **Deadlines shown are examples.** They reflect Colorado rules as researched in late 2026 and still need confirming against current rule text.
 
@@ -38,6 +52,6 @@ Open a [discussion](https://github.com/OmniTechHealth/omnichart-wireframes/discu
 
 **Please do not include real patient information, or the names of clients or employees, in your feedback.**
 
-## How this site is published
+## About this repository
 
-The site is built from the `gh-pages` branch of this repository, which contains only these screen sketches. This repository contains no application code and no planning documents.
+This repository holds only the screen sketches and the files needed to publish them as a website. It contains no application code and no planning documents.
